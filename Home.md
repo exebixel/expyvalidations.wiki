@@ -10,6 +10,34 @@ To install ExPyValidations, you can use pip:
 pip install expyvalidations
 ```
 
+## Quick Start
+
+```python
+from expyvalidations import ExpyValidations
+from expyvalidations import ValidateException
+
+def validate_age(value):
+    if value < 18:
+        raise ValidateException('The age must be greater than or equal to 18')
+    return value
+
+exp = ExpyValidations(file_path='path_to_excel_file.xlsx')
+
+exp.add_columns(key='name', name=['nome', 'cliente'])
+exp.add_columns(key='age', name='idade', types='int', custom_function_after=validate_age)
+
+exp.check_all()
+if exp.has_errors():
+    errors = exp.get_errors()
+    for error in errors:
+        print(error)
+else:
+    result = exp.get_result()
+    for row in result:
+        print(row)
+```
+
+
 ## Usage
 
 ### ExPyValidations class
